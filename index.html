@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Um Docito - Confeitaria artesanal em Fortaleza. Bolos personalizados, doces gourmet, chantininho, ganache, naked cake, vintage cake e bento cake. Delivery pelo iFood.">
+  <meta name="keywords" content="confeitaria fortaleza, bolos personalizados, doces gourmet, chantininho, ganache, naked cake, vintage cake, bento cake, delivery doces">
+  <meta name="author" content="Um Docito Confeitaria">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Um Docito - Confeitaria Artesanal em Fortaleza">
+  <meta property="og:description" content="Bolos e doces personalizados feitos com carinho. Delivery pelo iFood.">
+  <meta property="og:image" content="./assets/images/hero-bg.jpg">
+  <meta property="og:url" content="https://umdocito.com.br">
+  <meta property="og:type" content="website">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Um Docito - Confeitaria Artesanal">
+  <meta name="twitter:description" content="Bolos e doces personalizados em Fortaleza">
+  <meta name="twitter:image" content="./assets/images/hero-bg.jpg">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png">
+  
+  <title>Um Docito | Confeitaria Artesanal em Fortaleza</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Config Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'docito-green': '#8B9A7D',
+            'docito-green-dark': '#6B7A5D',
+            'docito-green-light': '#A8B89A',
+            'docito-gold': '#C9A962',
+            'docito-gold-light': '#D4BC7A',
+            'docito-pink': '#E8B4B8',
+            'docito-pink-light': '#F5D5D8',
+            'docito-cream': '#F9F5F0',
+            'docito-brown': '#5C4A3D',
+          },
+          fontFamily: {
+            'display': ['Playfair Display', 'serif'],
+            'body': ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body class="font-body bg-docito-cream text-docito-brown overflow-x-hidden">
+  
+  <!-- Loading Screen - Rápido e não bloqueante -->
+  <div id="loading-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-docito-cream transition-opacity duration-300">
+    <div class="text-center">
+      <div class="w-20 h-20 rounded-full bg-docito-green flex items-center justify-center mx-auto mb-4 animate-pulse">
+        <span class="text-white font-display text-3xl font-bold">D</span>
+      </div>
+      <p class="text-docito-green font-display text-xl">Um Docito</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-3">
+          <div class="w-12 h-12 rounded-full bg-docito-green flex items-center justify-center">
+            <span class="text-white font-display text-xl font-bold">D</span>
+          </div>
+          <div class="hidden sm:block">
+            <span class="font-display text-xl font-semibold text-docito-brown">Um Docito</span>
+          </div>
+        </a>
+        
+        <!-- Menu Desktop -->
+        <div class="hidden lg:flex items-center space-x-8">
+          <a href="#inicio" class="nav-link text-docito-brown hover:text-docito-green font-medium transition-colors">Início</a>
+          <a href="#produtos" class="nav-link text-docito-brown hover:text-docito-green font-medium transition-colors">Produtos</a>
+          <a href="#sobre" class="nav-link text-docito-brown hover:text-docito-green font-medium transition-colors">Sobre</a>
+          <a href="#depoimentos" class="nav-link text-docito-brown hover:text-docito-green font-medium transition-colors">Depoimentos</a>
+          <a href="#contato" class="nav-link text-docito-brown hover:text-docito-green font-medium transition-colors">Contato</a>
+        </div>
+        
+        <!-- CTA Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+          <a href="https://wa.me/5585981717753" target="_blank" class="flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-full transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span class="font-medium">WhatsApp</span>
+          </a>
+          <a href="https://www.ifood.com.br" target="_blank" class="flex items-center space-x-2 bg-red-500 hover:bg-red-600 text-white px-5 py-2.5 rounded-full transition-all">
+            <i data-lucide="bike" class="w-5 h-5"></i>
+            <span class="font-medium">iFood</span>
+          </a>
+        </div>
+        
+        <!-- Menu Mobile Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-docito-green/10 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6 text-docito-brown"></i>
+        </button>
+      </nav>
+    </div>
+    
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white shadow-xl">
+      <div class="container mx-auto px-4 py-6 space-y-4">
+        <a href="#inicio" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-docito-green/10 text-docito-brown font-medium">Início</a>
+        <a href="#produtos" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-docito-green/10 text-docito-brown font-medium">Produtos</a>
+        <a href="#sobre" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-docito-green/10 text-docito-brown font-medium">Sobre</a>
+        <a href="#depoimentos" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-docito-green/10 text-docito-brown font-medium">Depoimentos</a>
+        <a href="#contato" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-docito-green/10 text-docito-brown font-medium">Contato</a>
+        <div class="flex flex-col space-y-3 pt-4 border-t border-docito-green/20">
+          <a href="https://wa.me/5585981717753" target="_blank" class="flex items-center justify-center space-x-2 bg-green-500 text-white px-5 py-3 rounded-full">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://www.ifood.com.br" target="_blank" class="flex items-center justify-center space-x-2 bg-red-500 text-white px-5 py-3 rounded-full">
+            <i data-lucide="bike" class="w-5 h-5"></i>
+            <span>iFood</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20">
+    
+    <!-- Background -->
+    <div class="absolute inset-0 z-0">
+      <img src="./assets/images/hero-bg.jpg" alt="Background" class="w-full h-full object-cover opacity-20">
+      <div class="absolute inset-0 bg-gradient-to-b from-docito-cream/90 via-docito-cream/80 to-docito-cream"></div>
+    </div>
+    
+    <!-- Partículas -->
+    <div id="particles-container" class="absolute inset-0 z-10 pointer-events-none overflow-hidden"></div>
+    
+    <!-- Conteúdo -->
+    <div class="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        
+        <!-- Texto -->
+        <div class="hero-content text-center lg:text-left">
+          <!-- Badge -->
+          <div class="hero-badge inline-flex items-center space-x-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg mb-6">
+            <div class="flex items-center space-x-1">
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+              <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            </div>
+            <span class="text-sm font-medium text-docito-brown">4.2 estrelas - 17 avaliações</span>
+          </div>
+          
+          <!-- Título -->
+          <h1 class="hero-title font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-docito-brown leading-tight mb-6">
+            Doces que <span class="text-docito-green">encantam</span><br>
+            momentos que <span class="text-docito-gold">ficam</span>
+          </h1>
+          
+          <!-- Subtítulo -->
+          <p class="hero-subtitle text-lg sm:text-xl text-docito-brown/70 max-w-xl mx-auto lg:mx-0 mb-8">
+            Confeitaria artesanal em Fortaleza especializada em bolos personalizados, 
+            doces gourmet e criações únicas.
+          </p>
+          
+          <!-- Botões -->
+          <div class="hero-buttons flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+            <a href="#produtos" class="group flex items-center space-x-2 bg-docito-green hover:bg-docito-green-dark text-white px-8 py-4 rounded-full text-lg font-semibold transition-all transform hover:scale-105 shadow-xl">
+              <span>Ver Produtos</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <a href="https://wa.me/5585981717753" target="_blank" class="group flex items-center space-x-2 bg-white hover:bg-docito-cream text-docito-brown px-8 py-4 rounded-full text-lg font-semibold transition-all transform hover:scale-105 shadow-lg border-2 border-docito-green/20">
+              <i data-lucide="phone" class="w-5 h-5 text-docito-green"></i>
+              <span>Fazer Pedido</span>
+            </a>
+          </div>
+          
+          <!-- Info -->
+          <div class="hero-info flex flex-wrap items-center justify-center lg:justify-start gap-6 mt-10 text-sm text-docito-brown/60">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-docito-green"></i>
+              <span>Varjota, Fortaleza</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i data-lucide="truck" class="w-4 h-4 text-docito-green"></i>
+              <span>Delivery iFood</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i data-lucide="clock" class="w-4 h-4 text-docito-green"></i>
+              <span>Aberto até 18h</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Imagem -->
+        <div class="hero-visual relative hidden lg:block">
+          <div class="relative">
+            <div class="absolute -inset-4 bg-gradient-to-r from-docito-green/20 to-docito-gold/20 rounded-full blur-3xl"></div>
+            <img src="./assets/images/bolo-vintage.jpg" 
+                 alt="Bolo Vintage" 
+                 class="relative w-full max-w-lg mx-auto rounded-3xl shadow-2xl"
+                 loading="eager">
+            
+            <!-- Mini Card: +500 Clientes -->
+            <div class="absolute -right-6 top-1/3 bg-white rounded-2xl shadow-2xl p-6 transform hover:scale-105 transition-transform duration-300 z-10">
+              <div class="flex items-start space-x-3">
+                <!-- Ícone de Coração -->
+                <div class="flex-shrink-0">
+                  <div class="w-12 h-12 rounded-lg bg-docito-pink-light flex items-center justify-center">
+                    <i data-lucide="heart" class="w-6 h-6 text-docito-pink fill-docito-pink"></i>
+                  </div>
+                </div>
+                <!-- Texto -->
+                <div>
+                  <div class="font-body text-2xl font-bold text-docito-brown">+500</div>
+                  <div class="font-body text-sm text-docito-brown/60 font-medium">clientes<br>satisfeitos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+      <a href="#produtos" class="flex flex-col items-center text-docito-brown/50 hover:text-docito-green transition-colors">
+        <span class="text-xs mb-2">Rolar</span>
+        <i data-lucide="chevron-down" class="w-6 h-6"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Produtos Section -->
+  <section id="produtos" class="py-20 lg:py-32 relative bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="section-header text-center mb-16">
+        <span class="inline-block text-docito-gold font-semibold text-sm uppercase tracking-wider mb-4">Nossas Especialidades</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-docito-brown mb-6">
+          Bolos & Doces <span class="text-docito-green">Artesanais</span>
+        </h2>
+        <p class="text-docito-brown/70 max-w-2xl mx-auto text-lg">
+          Cada criação é única, feita com ingredientes selecionados e muito carinho.
+        </p>
+      </div>
+      
+      <!-- Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="product-card group bg-docito-cream rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="./assets/images/bolo-vintage.jpg" alt="Chantininho" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+            <div class="absolute top-4 right-4 bg-docito-green text-white px-3 py-1 rounded-full text-sm font-medium">Mais Pedido</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold text-docito-brown mb-2">Chantininho</h3>
+            <p class="text-docito-brown/70 mb-4">Cobertura lisa e perfeita, ideal para decorações elegantes.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-docito-gold font-semibold">A partir de R$ 120</span>
+              <a href="https://wa.me/5585981717753?text=Olá! Gostaria de fazer um pedido de bolo de chantininho" target="_blank" class="flex items-center space-x-1 text-docito-green hover:text-docito-green-dark font-medium">
+                <span>Pedir</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="product-card group bg-docito-cream rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="./assets/images/bolo-ganache.jpg" alt="Ganache" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold text-docito-brown mb-2">Ganache de Chocolate</h3>
+            <p class="text-docito-brown/70 mb-4">Cobertura espelhada de chocolate belga, sofisticação em cada fatia.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-docito-gold font-semibold">A partir de R$ 150</span>
+              <a href="https://wa.me/5585981717753?text=Olá! Gostaria de fazer um pedido de bolo de ganache" target="_blank" class="flex items-center space-x-1 text-docito-green hover:text-docito-green-dark font-medium">
+                <span>Pedir</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="product-card group bg-docito-cream rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="./assets/images/naked-cake.jpg" alt="Naked Cake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold text-docito-brown mb-2">Naked Cake</h3>
+            <p class="text-docito-brown/70 mb-4">Estilo rústico e natural, com camadas visíveis e frutas frescas.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-docito-gold font-semibold">A partir de R$ 130</span>
+              <a href="https://wa.me/5585981717753?text=Olá! Gostaria de fazer um pedido de naked cake" target="_blank" class="flex items-center space-x-1 text-docito-green hover:text-docito-green-dark font-medium">
+                <span>Pedir</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="product-card group bg-docito-cream rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="./assets/images/bolo-vintage.jpg" alt="Vintage Cake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+            <div class="absolute top-4 right-4 bg-docito-pink text-docito-brown px-3 py-1 rounded-full text-sm font-medium">Tendência</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold text-docito-brown mb-2">Vintage Cake</h3>
+            <p class="text-docito-brown/70 mb-4">Decoração clássica com flores de buttercream e detalhes românticos.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-docito-gold font-semibold">A partir de R$ 140</span>
+              <a href="https://wa.me/5585981717753?text=Olá! Gostaria de fazer um pedido de vintage cake" target="_blank" class="flex items-center space-x-1 text-docito-green hover:text-docito-green-dark font-medium">
+                <span>Pedir</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 5 -->
+        <div class="product-card group bg-docito-cream rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="./assets/images/bento-cake.jpg" alt="Bento Cake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold text-docito-brown mb-2">Bento Cake</h3>
+            <p class="text-docito-brown/70 mb-4">Mini bolo individual, perfeito para presentear alguém especial.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-docito-gold font-semibold">A partir de R$ 45</span>
+              <a href="https://wa.me/5585981717753?text=Olá! Gostaria de fazer um pedido de bento cake" target="_blank" class="flex items-center space-x-1 text-docito-green hover:text-docito-green-dark font-medium">
+                <span>Pedir</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 6 -->
+        <div class="product-card group bg-docito-cream rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-64">
+            <img src="./assets/images/docinhos.jpg" alt="Docinhos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-2xl font-bold text-docito-brown mb-2">Docinhos Gourmet</h3>
+            <p class="text-docito-brown/70 mb-4">Brigadeiros, beijinhos e casadinhos com toque especial da casa.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-docito-gold font-semibold">A partir de R$ 3/un</span>
+              <a href="https://wa.me/5585981717753?text=Olá! Gostaria de fazer um pedido de docinhos" target="_blank" class="flex items-center space-x-1 text-docito-green hover:text-docito-green-dark font-medium">
+                <span>Pedir</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- CTA -->
+      <div class="text-center mt-16">
+        <p class="text-docito-brown/70 mb-6">Quer um orçamento personalizado?</p>
+        <a href="https://wa.me/5585981717753" target="_blank" class="inline-flex items-center space-x-2 bg-docito-green hover:bg-docito-green-dark text-white px-8 py-4 rounded-full text-lg font-semibold transition-all transform hover:scale-105 shadow-xl">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Falar no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Section -->
+  <section id="sobre" class="py-20 lg:py-32 relative bg-docito-cream">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        
+        <!-- Imagens -->
+        <div class="about-images relative">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-4">
+              <img src="./assets/images/bolo-ganache.jpg" alt="Produção" class="rounded-2xl shadow-lg w-full h-48 object-cover" loading="lazy">
+              <img src="./assets/images/docinhos.jpg" alt="Doces" class="rounded-2xl shadow-lg w-full h-64 object-cover" loading="lazy">
+            </div>
+            <div class="space-y-4 pt-8">
+              <img src="./assets/images/bento-cake.jpg" alt="Bento" class="rounded-2xl shadow-lg w-full h-64 object-cover" loading="lazy">
+              <img src="./assets/images/naked-cake.jpg" alt="Naked" class="rounded-2xl shadow-lg w-full h-48 object-cover" loading="lazy">
+            </div>
+          </div>
+          
+          <!-- Badge -->
+          <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-docito-green text-white px-6 py-4 rounded-2xl shadow-xl">
+            <div class="text-center">
+              <span class="block text-3xl font-bold">+5</span>
+              <span class="text-sm">anos de experiência</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Texto -->
+        <div class="about-content">
+          <span class="inline-block text-docito-gold font-semibold text-sm uppercase tracking-wider mb-4">Sobre Nós</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold text-docito-brown mb-6">
+            Paixão por <span class="text-docito-green">doces</span> e dedicação em cada <span class="text-docito-gold">detalhe</span>
+          </h2>
+          <div class="space-y-4 text-docito-brown/70 text-lg">
+            <p>
+              A <strong class="text-docito-brown">Um Docito</strong> nasceu da paixão por confeitaria e do desejo de 
+              criar momentos doces e inesquecíveis. Localizada no bairro Varjota, em Fortaleza, 
+              nossa confeitaria artesanal se dedica a produzir bolos e doces personalizados 
+              com muito carinho.
+            </p>
+            <p>
+              Utilizamos apenas ingredientes de alta qualidade, selecionados cuidadosamente 
+              para garantir o sabor caseiro que nos tornou referência na região.
+            </p>
+          </div>
+          
+          <!-- Diferenciais -->
+          <div class="grid sm:grid-cols-2 gap-6 mt-8">
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 bg-docito-green/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="award" class="w-6 h-6 text-docito-green"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-docito-brown mb-1">Qualidade Premium</h4>
+                <p class="text-sm text-docito-brown/60">Ingredientes selecionados</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 bg-docito-gold/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="palette" class="w-6 h-6 text-docito-gold"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-docito-brown mb-1">Personalização</h4>
+                <p class="text-sm text-docito-brown/60">Criações únicas</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 bg-docito-pink/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="truck" class="w-6 h-6 text-docito-pink"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-docito-brown mb-1">Delivery Rápido</h4>
+                <p class="text-sm text-docito-brown/60">Entrega via iFood</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 bg-docito-green/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i data-lucide="heart-handshake" class="w-6 h-6 text-docito-green"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-docito-brown mb-1">Atendimento</h4>
+                <p class="text-sm text-docito-brown/60">Suporte personalizado</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos Section -->
+  <section id="depoimentos" class="py-20 lg:py-32 relative bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <span class="inline-block text-docito-gold font-semibold text-sm uppercase tracking-wider mb-4">Depoimentos</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-docito-brown mb-6">
+          O que nossos <span class="text-docito-green">clientes</span> dizem
+        </h2>
+        <div class="flex items-center justify-center space-x-2">
+          <div class="flex items-center space-x-1">
+            <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <span class="text-2xl font-bold text-docito-brown">4.2</span>
+          <span class="text-docito-brown/60">(17 avaliações)</span>
+        </div>
+      </div>
+      
+      <!-- Grid -->
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <!-- Depoimento 1 -->
+        <div class="testimonial-card bg-docito-cream rounded-3xl p-8 relative hover:shadow-lg transition-shadow">
+          <div class="absolute -top-4 left-8 w-10 h-10 bg-docito-green rounded-full flex items-center justify-center">
+            <i data-lucide="quote" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="flex items-center space-x-1 mb-4 pt-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-docito-brown/80 mb-6 italic">
+            "Os bolos são fresquinhos, com sabor caseiro. Tudo um capricho! Sempre peço para as comemorações da família."
+          </p>
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-docito-green/20 rounded-full flex items-center justify-center">
+              <span class="text-docito-green font-semibold">CN</span>
+            </div>
+            <div>
+              <p class="font-semibold text-docito-brown">Celia Nogueira</p>
+              <p class="text-sm text-docito-brown/60">Cliente verificada</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Depoimento 2 -->
+        <div class="testimonial-card bg-docito-cream rounded-3xl p-8 relative hover:shadow-lg transition-shadow">
+          <div class="absolute -top-4 left-8 w-10 h-10 bg-docito-gold rounded-full flex items-center justify-center">
+            <i data-lucide="quote" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="flex items-center space-x-1 mb-4 pt-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-docito-brown/80 mb-6 italic">
+            "Ótimo atendimento e doces de qualidade. Disparado o melhor da região! Recomendo a todos."
+          </p>
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-docito-gold/20 rounded-full flex items-center justify-center">
+              <span class="text-docito-gold font-semibold">DN</span>
+            </div>
+            <div>
+              <p class="font-semibold text-docito-brown">Daniel Nogueira</p>
+              <p class="text-sm text-docito-brown/60">Cliente verificado</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Depoimento 3 -->
+        <div class="testimonial-card bg-docito-cream rounded-3xl p-8 relative hover:shadow-lg transition-shadow">
+          <div class="absolute -top-4 left-8 w-10 h-10 bg-docito-pink rounded-full flex items-center justify-center">
+            <i data-lucide="quote" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="flex items-center space-x-1 mb-4 pt-4">
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+          </div>
+          <p class="text-docito-brown/80 mb-6 italic">
+            "Fiz um pedido pelo iFood e fiquei encantada! A entrega foi rápida e o bolo estava perfeito."
+          </p>
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-docito-pink/30 rounded-full flex items-center justify-center">
+              <span class="text-docito-brown font-semibold">KN</span>
+            </div>
+            <div>
+              <p class="font-semibold text-docito-brown">Karina Nogueira</p>
+              <p class="text-sm text-docito-brown/60">Cliente verificada</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato Section -->
+  <section id="contato" class="py-20 lg:py-32 relative bg-docito-cream">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <span class="inline-block text-docito-gold font-semibold text-sm uppercase tracking-wider mb-4">Contato</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold text-docito-brown mb-6">
+          Faça seu <span class="text-docito-green">pedido</span>
+        </h2>
+        <p class="text-docito-brown/70 max-w-2xl mx-auto text-lg">
+          Entre em contato conosco pelos canais abaixo. Estamos prontos para tornar seu momento ainda mais doce!
+        </p>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-12">
+        
+        <!-- Info -->
+        <div class="contact-info space-y-8">
+          
+          <!-- Cards -->
+          <div class="grid sm:grid-cols-2 gap-6">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/5585981717753" target="_blank" class="contact-card group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+              <div class="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
+              </div>
+              <h3 class="font-semibold text-docito-brown mb-1">WhatsApp</h3>
+              <p class="text-docito-brown/70">(85) 98171-7753</p>
+              <span class="inline-flex items-center text-green-500 text-sm mt-2">
+                <span>Enviar mensagem</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+              </span>
+            </a>
+            
+            <!-- iFood -->
+            <a href="https://www.ifood.com.br" target="_blank" class="contact-card group bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+              <div class="w-14 h-14 bg-red-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i data-lucide="bike" class="w-7 h-7 text-white"></i>
+              </div>
+              <h3 class="font-semibold text-docito-brown mb-1">iFood</h3>
+              <p class="text-docito-brown/70">Delivery disponível</p>
+              <span class="inline-flex items-center text-red-500 text-sm mt-2">
+                <span>Pedir agora</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+              </span>
+            </a>
+            
+            <!-- Endereço -->
+            <div class="contact-card bg-white rounded-2xl p-6 shadow-lg">
+              <div class="w-14 h-14 bg-docito-green rounded-xl flex items-center justify-center mb-4">
+                <i data-lucide="map-pin" class="w-7 h-7 text-white"></i>
+              </div>
+              <h3 class="font-semibold text-docito-brown mb-1">Endereço</h3>
+              <p class="text-docito-brown/70 text-sm">
+                R. Coronel Manuel Jesuíno, 928<br>
+                Varjota, Fortaleza - CE<br>
+                CEP: 60175-270
+              </p>
+            </div>
+            
+            <!-- Horário -->
+            <div class="contact-card bg-white rounded-2xl p-6 shadow-lg">
+              <div class="w-14 h-14 bg-docito-gold rounded-xl flex items-center justify-center mb-4">
+                <i data-lucide="clock" class="w-7 h-7 text-white"></i>
+              </div>
+              <h3 class="font-semibold text-docito-brown mb-1">Horário</h3>
+              <p class="text-docito-brown/70 text-sm">
+                Segunda a Sábado<br>
+                08:00 - 18:00<br>
+                <span class="text-green-500 font-medium">Aberto agora</span>
+              </p>
+            </div>
+          </div>
+          
+          <!-- Redes -->
+          <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <h3 class="font-semibold text-docito-brown mb-4">Redes Sociais</h3>
+            <div class="flex space-x-4">
+              <a href="#" target="_blank" class="w-12 h-12 bg-blue-600 hover:bg-blue-700 rounded-xl flex items-center justify-center transition-colors">
+                <i data-lucide="facebook" class="w-6 h-6 text-white"></i>
+              </a>
+              <a href="#" target="_blank" class="w-12 h-12 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 hover:opacity-90 rounded-xl flex items-center justify-center transition-opacity">
+                <i data-lucide="instagram" class="w-6 h-6 text-white"></i>
+              </a>
+              <a href="https://wa.me/5585981717753" target="_blank" class="w-12 h-12 bg-green-500 hover:bg-green-600 rounded-xl flex items-center justify-center transition-colors">
+                <i data-lucide="message-circle" class="w-6 h-6 text-white"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Formulário -->
+        <div class="contact-form bg-white rounded-3xl shadow-xl p-8">
+          <h3 class="font-display text-2xl font-bold text-docito-brown mb-6">Solicitar Orçamento</h3>
+          
+          <form id="contact-form" class="space-y-6">
+            <div class="form-group">
+              <label for="name" class="block text-sm font-medium text-docito-brown mb-2">Nome completo</label>
+              <div class="relative">
+                <i data-lucide="user" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-docito-brown/40"></i>
+                <input type="text" id="name" name="name" required
+                       class="w-full pl-12 pr-4 py-3 border-2 border-docito-green/20 rounded-xl focus:border-docito-green focus:outline-none transition-colors"
+                       placeholder="Seu nome">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone" class="block text-sm font-medium text-docito-brown mb-2">Telefone / WhatsApp</label>
+              <div class="relative">
+                <i data-lucide="phone" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-docito-brown/40"></i>
+                <input type="tel" id="phone" name="phone" required
+                       class="w-full pl-12 pr-4 py-3 border-2 border-docito-green/20 rounded-xl focus:border-docito-green focus:outline-none transition-colors"
+                       placeholder="(85) 99999-9999">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="product" class="block text-sm font-medium text-docito-brown mb-2">Tipo de produto</label>
+              <div class="relative">
+                <i data-lucide="cake" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-docito-brown/40"></i>
+                <select id="product" name="product" required
+                        class="w-full pl-12 pr-4 py-3 border-2 border-docito-green/20 rounded-xl focus:border-docito-green focus:outline-none transition-colors appearance-none bg-white">
+                  <option value="">Selecione uma opção</option>
+                  <option value="chantininho">Bolo de Chantininho</option>
+                  <option value="ganache">Bolo de Ganache</option>
+                  <option value="naked">Naked Cake</option>
+                  <option value="vintage">Vintage Cake</option>
+                  <option value="bento">Bento Cake</option>
+                  <option value="docinhos">Docinhos Gourmet</option>
+                  <option value="outro">Outro</option>
+                </select>
+                <i data-lucide="chevron-down" class="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-docito-brown/40 pointer-events-none"></i>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="date" class="block text-sm font-medium text-docito-brown mb-2">Data do evento</label>
+              <div class="relative">
+                <i data-lucide="calendar" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-docito-brown/40"></i>
+                <input type="date" id="date" name="date"
+                       class="w-full pl-12 pr-4 py-3 border-2 border-docito-green/20 rounded-xl focus:border-docito-green focus:outline-none transition-colors">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="message" class="block text-sm font-medium text-docito-brown mb-2">Mensagem / Detalhes</label>
+              <div class="relative">
+                <i data-lucide="message-square" class="absolute left-4 top-4 w-5 h-5 text-docito-brown/40"></i>
+                <textarea id="message" name="message" rows="4"
+                          class="w-full pl-12 pr-4 py-3 border-2 border-docito-green/20 rounded-xl focus:border-docito-green focus:outline-none transition-colors resize-none"
+                          placeholder="Descreva seu pedido..."></textarea>
+              </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-docito-green hover:bg-docito-green-dark text-white font-semibold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center space-x-2">
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span>Enviar Pedido</span>
+            </button>
+            
+            <p class="text-center text-sm text-docito-brown/60">
+              Ou envie direto pelo <a href="https://wa.me/5585981717753" target="_blank" class="text-green-500 hover:underline font-medium">WhatsApp</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa -->
+  <section class="relative h-96">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.3504!2d-38.4923!3d-3.7457!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwNDQnNDQuNCJTIDM4wrAyOSczMi4zIlc!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+      width="100%" 
+      height="100%" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Localização Um Docito">
+    </iframe>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-docito-brown text-white py-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+        
+        <!-- Logo -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="w-12 h-12 rounded-full bg-docito-green flex items-center justify-center">
+              <span class="text-white font-display text-xl font-bold">D</span>
+            </div>
+            <div>
+              <span class="font-display text-xl font-semibold">Um Docito</span>
+              <p class="text-white/60 text-sm">Confeitaria</p>
+            </div>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-6">
+            Doceria artesanal especializada em bolos e doces personalizados. 
+            Criamos momentos doces e inesquecíveis.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" target="_blank" class="w-10 h-10 bg-white/10 hover:bg-docito-green rounded-lg flex items-center justify-center transition-colors">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" target="_blank" class="w-10 h-10 bg-white/10 hover:bg-docito-green rounded-lg flex items-center justify-center transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="https://wa.me/5585981717753" target="_blank" class="w-10 h-10 bg-white/10 hover:bg-green-500 rounded-lg flex items-center justify-center transition-colors">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Links -->
+        <div>
+          <h4 class="font-semibold text-lg mb-6">Links Rápidos</h4>
+          <ul class="space-y-3">
+            <li><a href="#inicio" class="text-white/70 hover:text-docito-gold transition-colors">Início</a></li>
+            <li><a href="#produtos" class="text-white/70 hover:text-docito-gold transition-colors">Produtos</a></li>
+            <li><a href="#sobre" class="text-white/70 hover:text-docito-gold transition-colors">Sobre Nós</a></li>
+            <li><a href="#depoimentos" class="text-white/70 hover:text-docito-gold transition-colors">Depoimentos</a></li>
+            <li><a href="#contato" class="text-white/70 hover:text-docito-gold transition-colors">Contato</a></li>
+          </ul>
+        </div>
+        
+        <!-- Produtos -->
+        <div>
+          <h4 class="font-semibold text-lg mb-6">Nossos Produtos</h4>
+          <ul class="space-y-3">
+            <li><a href="#produtos" class="text-white/70 hover:text-docito-gold transition-colors">Bolos de Chantininho</a></li>
+            <li><a href="#produtos" class="text-white/70 hover:text-docito-gold transition-colors">Ganache de Chocolate</a></li>
+            <li><a href="#produtos" class="text-white/70 hover:text-docito-gold transition-colors">Naked Cake</a></li>
+            <li><a href="#produtos" class="text-white/70 hover:text-docito-gold transition-colors">Vintage Cake</a></li>
+            <li><a href="#produtos" class="text-white/70 hover:text-docito-gold transition-colors">Bento Cake</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contato -->
+        <div>
+          <h4 class="font-semibold text-lg mb-6">Contato</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-docito-gold flex-shrink-0 mt-0.5"></i>
+              <span class="text-white/70 text-sm">R. Coronel Manuel Jesuíno, 928<br>Varjota, Fortaleza - CE</span>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i data-lucide="phone" class="w-5 h-5 text-docito-gold flex-shrink-0"></i>
+              <a href="tel:+5585981717753" class="text-white/70 hover:text-docito-gold transition-colors">(85) 98171-7753</a>
+            </li>
+            <li class="flex items-center space-x-3">
+              <i data-lucide="clock" class="w-5 h-5 text-docito-gold flex-shrink-0"></i>
+              <span class="text-white/70 text-sm">Seg-Sáb: 08h às 18h</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Copyright -->
+      <div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between">
+        <p class="text-white/50 text-sm text-center md:text-left">
+          © 2026 Um Docito Confeitaria. Todos os direitos reservados.
+        </p>
+        <div class="flex items-center space-x-6 mt-4 md:mt-0">
+          <a href="#" class="text-white/50 hover:text-white text-sm transition-colors">Política de Privacidade</a>
+          <a href="#" class="text-white/50 hover:text-white text-sm transition-colors">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/5585981717753" target="_blank"
+     class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl transition-all transform hover:scale-110 animate-pulse"
+     aria-label="Falar no WhatsApp">
+    <i data-lucide="message-circle" class="w-8 h-8 text-white"></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="./js/main.js"></script>
+  <script src="./js/animations.js"></script>
+  
+</body>
+</html>
