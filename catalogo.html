@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo completo da Um Docito em Fortaleza. Doces artesanais, combos, bolos e salgados.">
+  <meta name="keywords" content="um docito, catálogo, confeitaria fortaleza, doces artesanais, bolos de pote, brownies">
+  <meta name="author" content="Um Docito Confeitaria">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="Catálogo Um Docito | Fortaleza">
+  <meta property="og:description" content="Doces artesanais feitos com carinho em Fortaleza.">
+  <meta property="og:image" content="./assets/images/logo-um-docito.jpeg">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catálogo Um Docito">
+  <meta name="twitter:description" content="Nosso catálogo completo de doces artesanais">
+  <meta name="twitter:image" content="./assets/images/logo-um-docito.jpeg">
+
+  <link rel="icon" type="image/jpeg" href="./assets/images/logo-um-docito.jpeg">
+  <link rel="apple-touch-icon" href="./assets/images/logo-um-docito.jpeg">
+  <link rel="preload" as="image" href="./assets/images/logo-um-docito.jpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <title>Um Docito | Catálogo Completo</title>
+
+  <link rel="stylesheet" href="./css/catalogo.css">
+
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="./js/catalogo-data.js"></script>
+  <script defer src="./js/catalogo.js"></script>
+</head>
+<body>
+  <header id="main-header" class="site-header">
+    <div class="header-inner">
+      <a href="./index.html#inicio" class="brand" aria-label="Voltar para Início">
+        <img src="./assets/images/logo-um-docito.jpeg" alt="Logo Um Docito" class="brand-logo" loading="eager" fetchpriority="high" decoding="async">
+        <div class="brand-text">
+          <span class="brand-title">Um Docito</span>
+          <span class="brand-subtitle">Confeitaria</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="./index.html#inicio" class="nav-link">Início</a>
+        <a href="#catalogo" class="nav-link active">Catálogo</a>
+        <a href="./index.html#sobre" class="nav-link">Sobre</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="cart-button" class="cart-button" aria-label="Abrir carrinho">
+          <i data-lucide="shopping-bag" class="icon-md"></i>
+          <span id="cart-count" class="cart-count is-hidden" aria-live="polite">0</span>
+        </button>
+        <a href="https://wa.me/5585981717753" target="_blank" rel="noopener noreferrer" class="order-now-btn">Pedir Agora</a>
+        <button id="mobile-menu-button" class="mobile-menu-button" aria-label="Abrir menu">
+          <i data-lucide="menu" class="icon-md"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-nav" aria-label="Navegação móvel">
+      <a href="./index.html#inicio" class="mobile-nav-link">Início</a>
+      <a href="#catalogo" class="mobile-nav-link">Catálogo</a>
+      <a href="./index.html#sobre" class="mobile-nav-link">Sobre</a>
+      <a href="#contato" class="mobile-nav-link">Contato</a>
+      <a href="https://wa.me/5585981717753" target="_blank" rel="noopener noreferrer" class="mobile-order-btn">Pedir Agora</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section" id="inicio-catalogo">
+      <div class="hero-pattern"></div>
+      <div class="hero-content reveal">
+        <span class="floating-badge">Delivery 🛵</span>
+        <h1 class="hero-title">Nosso Catálogo Completo</h1>
+        <p class="hero-subtitle">Doces artesanais feitos com carinho em Fortaleza</p>
+        <a href="#filtros" class="scroll-cue" aria-label="Rolar para catálogo">
+          <span>Explorar catálogo</span>
+          <i data-lucide="chevron-down" class="icon-sm"></i>
+        </a>
+      </div>
+    </section>
+
+    <section id="filtros" class="filters-section reveal">
+      <div class="filters-inner">
+        <div class="search-wrapper">
+          <i data-lucide="search" class="icon-sm search-icon"></i>
+          <input id="search-input" type="search" class="search-input" placeholder="Buscar por produto, sabor ou categoria..." autocomplete="off">
+        </div>
+
+        <div id="chips-container" class="chips-container" role="tablist" aria-label="Categorias"></div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section">
+      <div class="catalog-header reveal">
+        <div>
+          <h2>Catálogo de Produtos</h2>
+          <p>Escolha seus favoritos em seções por categoria e monte seu pedido.</p>
+        </div>
+        <span id="result-count" class="result-count">0 produtos</span>
+      </div>
+
+      <div id="products-grid" class="products-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Carrinho" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Seu Carrinho</h3>
+      <button id="close-cart" class="icon-button" aria-label="Fechar carrinho">
+        <i data-lucide="x" class="icon-sm"></i>
+      </button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cart-total">R$ 0,00</strong>
+      </div>
+      <a id="checkout-whatsapp" class="checkout-btn is-disabled" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+        Finalizar Pedido
+      </a>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer id="contato" class="site-footer">
+    <div class="footer-inner reveal">
+      <img src="./assets/images/logo-um-docito.jpeg" alt="Logo Um Docito" class="footer-logo" loading="lazy" decoding="async">
+      <h4>Um Docito</h4>
+      <p class="footer-text">Varjota, Fortaleza</p>
+      <p class="footer-text">Aberto até 18h</p>
+
+      <div class="footer-links">
+        <a href="https://www.ifood.com.br" target="_blank" rel="noopener noreferrer" aria-label="iFood">
+          <i data-lucide="bike" class="icon-sm"></i>
+          <span>iFood</span>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i data-lucide="instagram" class="icon-sm"></i>
+          <span>Instagram</span>
+        </a>
+        <a href="https://wa.me/5585981717753" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i data-lucide="message-circle" class="icon-sm"></i>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+
+      <p class="copyright">© 2024 Um Docito Confeitaria. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
